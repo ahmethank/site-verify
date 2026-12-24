@@ -42,7 +42,7 @@ SHA256:Bsm2osevqT9KjFlaeqwNvaz7LqNCTDMqqveFLG5BmII
 - .onion: http://ak62q5nhzxxuixpjvmtbfdumaagi2yqbsgbhvf55lhftkst5bqsizgqd.onion/pubkey.txt
 - Rehber: https://ahmethankalenderoglu.com/dogrulama
 
-`verify.sh` SHA-256: `a2007345b56bbbea3f69b65625b83516542628f66181ebfa288097de24e6bc9b`
+`verify.sh` SHA-256: `bfd279a1f320deda2cb3cd694acc2f23ab9a511ad1bf53259e447f255579cf06`
 
 ## Testler
 
@@ -52,7 +52,7 @@ bash tests/run.sh
 
 Testler geçici bir anahtarla örnek sayfalar imzalar; gerçek imza anahtarı kullanılmaz. Kapsanan durumlar:
 geçerli imza, değiştirilmiş içerik, imzasız sayfa, başka anahtarla imza, yanlış namespace, gövdede sahte
-`content-sha256` satırı, Cloudflare e-posta gizleme, `.onion` adreslerinin (port'lu olanlar dahil) Tor
+`content-sha256` satırı, imza bloğunun içine ya da sonrasına eklenen içerik, Cloudflare e-posta gizleme, `.onion` adreslerinin (port'lu olanlar dahil) Tor
 üzerinden indirilmesi. CI ayrıca ShellCheck çalıştırır ve `verify.sh` imzasını doğrular.
 
 ## Lisans
@@ -68,7 +68,8 @@ canlisecim.com, api.canlisecim.com) carries a valid signature from the project's
 
 Every signed page ends with a `VERIS-SIGNATURE` block. The script hashes everything above that block with
 SHA-256, compares it with the `content-sha256` value in the block, and verifies the SSH signature over that
-hash (namespace `veris-site`) against the pinned public key.
+hash (namespace `veris-site`) against the pinned public key. The block must be a single HTML comment that ends the page:
+anything added inside or after it is rejected.
 
 > **Temporary notice (October 2026):** the clearnet sites are served through Cloudflare, which can inject its own
 > code into pages, so verification may fail with a hash mismatch. The signatures themselves are intact. For now, verify

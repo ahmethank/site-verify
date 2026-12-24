@@ -70,6 +70,18 @@ check "govdede sahte content-sha256 satiri" 0 "DOGRULANDI" "$(file_url "$T/decoy
 sed 's|<a href="mailto:[^"]*">[^<]*</a>|<a href="/cdn-cgi/l/email-protection#00">[email\&#160;protected]</a>|' "$T/valid.html" > "$T/cloudflare.html"
 check "Cloudflare e-posta gizleme" 1 "Email Address Obfuscation" "$(file_url "$T/cloudflare.html")"
 
+{ cat "$T/valid.html"; printf '<script>alert(1)</script>\n'; } > "$T/after.html"
+check "imzadan sonra eklenen icerik" 1 "imzasiz icerik" "$(file_url "$T/after.html")"
+
+{ cat "$T/valid.html"; printf 'duz metin\n'; } > "$T/after_text.html"
+check "imzadan sonra eklenen duz metin" 1 "imzasiz icerik" "$(file_url "$T/after_text.html")"
+
+sed 's|^namespace: .*|--><script>alert(1)</script><!--|' "$T/valid.html" > "$T/inside.html"
+check "imza blogunun icine eklenen icerik" 1 "imzasiz icerik" "$(file_url "$T/inside.html")"
+
+sed 's|^namespace: .*|--!><b>sahte</b><!--|' "$T/valid.html" > "$T/inside_bang.html"
+check "blogu --!> ile erken kapatma" 1 "imzasiz icerik" "$(file_url "$T/inside_bang.html")"
+
 check "arguman yok" 2 "Kullanim" ""
 
 for u in "http://example.onion" "http://example.onion/a" "http://example.onion:80/"; do

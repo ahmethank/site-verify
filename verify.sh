@@ -21,6 +21,11 @@ sed '/^<!-- VERIS-SIGNATURE/,$d' page.html > content.txt
 H=$(hash_stdin < content.txt)
 # imza alanlarini SADECE marker sonrasi gercek bloktan al (govde metni "content-sha256:" gecebilir)
 sed -n '/^<!-- VERIS-SIGNATURE/,$p' page.html > sigblock.txt
+# Imza yalnizca bloktan ONCEKI icerigi kapsar; bu yuzden blok tek bir HTML yorumu olmali ve sayfa onunla bitmeli.
+# Blokta tek '>' son satirdaki '-->' ise ne yorum erken kapatilmistir ne de sonrasina bir sey eklenmistir.
+if [ "$(tr -cd '>' < sigblock.txt | wc -c | tr -d ' ')" != 1 ] || [ "$(tail -n 1 sigblock.txt | tr -d '\000')" != '-->' ]; then
+  fail "imza blogunun icine ya da sonrasina imzasiz icerik eklenmis."
+fi
 INPAGE=$(grep -m1 'content-sha256:' sigblock.txt | awk '{print $2}')
 if [ "$H" != "$INPAGE" ] && grep -q '/cdn-cgi/l/email-protection' content.txt; then
   fail "icerik hash'i tutmuyor: Cloudflare 'Email Address Obfuscation' sayfadaki e-posta adresini degistiriyor. Imza bozulmamis olabilir; site sahibinin bu ozelligi kapatmasi gerekir. sayfadaki=$INPAGE bulunan=$H"
