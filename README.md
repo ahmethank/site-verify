@@ -1,9 +1,12 @@
-# veris-verify
+# site-verify
 
-[![tests](https://github.com/AhmethanKalenderoglu/veris-verify/actions/workflows/ci.yml/badge.svg)](https://github.com/AhmethanKalenderoglu/veris-verify/actions/workflows/ci.yml)
+[![tests](https://github.com/ahmethank/site-verify/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmethank/site-verify/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 *[English below](#english)*
+
+> **Not:** Bu depo yalnızca web sayfalarının imzasını doğrular. VERIS oylama sistemi değildir, oyları ya da seçim
+> sonucunu doğrulamaz. Eski adı `veris-verify` idi; imza komutundaki `-n veris-verify` imzanın etiketidir, aynı kalmıştır.
 
 VERIS projesine ait sitelerin (ahmethankalenderoglu.com, veris.vote, canlisecim.com, api.canlisecim.com) imzasını doğrulayan betik.
 
@@ -17,9 +20,9 @@ Betik **kendi imzasıyla** dağıtılır. Doğrudan `curl | bash` ile çalışt�
 
 ```bash
 # 1. İndir
-curl -fsSLO https://raw.githubusercontent.com/AhmethanKalenderoglu/veris-verify/main/verify.sh
-curl -fsSLO https://raw.githubusercontent.com/AhmethanKalenderoglu/veris-verify/main/verify.sh.sig
-curl -fsSLO https://raw.githubusercontent.com/AhmethanKalenderoglu/veris-verify/main/allowed_signers
+curl -fsSLO https://raw.githubusercontent.com/ahmethank/site-verify/main/verify.sh
+curl -fsSLO https://raw.githubusercontent.com/ahmethank/site-verify/main/verify.sh.sig
+curl -fsSLO https://raw.githubusercontent.com/ahmethank/site-verify/main/allowed_signers
 
 # 2. Betiğin imzasını doğrula  ("Good" çıktısı beklenir)
 ssh-keygen -Y verify -f allowed_signers -I ahmethan@ahmethankalenderoglu.com -n veris-verify -s verify.sh.sig < verify.sh
@@ -63,6 +66,10 @@ geçerli imza, değiştirilmiş içerik, imzasız sayfa, başka anahtarla imza, 
 
 ## English
 
+> **Note:** this repository only checks signatures on web pages. It is not the VERIS voting system and does not verify
+> votes or election results. It was formerly named `veris-verify`; the `-n veris-verify` in the commands is the
+> signature namespace and has not changed.
+
 `verify.sh` checks that a page on one of the VERIS project sites (ahmethankalenderoglu.com, veris.vote,
 canlisecim.com, api.canlisecim.com) carries a valid signature from the project's Ed25519 key.
 
@@ -78,9 +85,9 @@ anything added inside or after it is rejected.
 The script is distributed with its own signature. Do not pipe it into `bash`: download it, read it, verify it.
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/AhmethanKalenderoglu/veris-verify/main/verify.sh
-curl -fsSLO https://raw.githubusercontent.com/AhmethanKalenderoglu/veris-verify/main/verify.sh.sig
-curl -fsSLO https://raw.githubusercontent.com/AhmethanKalenderoglu/veris-verify/main/allowed_signers
+curl -fsSLO https://raw.githubusercontent.com/ahmethank/site-verify/main/verify.sh
+curl -fsSLO https://raw.githubusercontent.com/ahmethank/site-verify/main/verify.sh.sig
+curl -fsSLO https://raw.githubusercontent.com/ahmethank/site-verify/main/allowed_signers
 
 # expect "Good"
 ssh-keygen -Y verify -f allowed_signers -I ahmethan@ahmethankalenderoglu.com -n veris-verify -s verify.sh.sig < verify.sh
